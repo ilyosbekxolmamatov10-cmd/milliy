@@ -30,6 +30,11 @@
     (function (r) {
       r.classList.add('js');
       if (!/[?&]3d=0/.test(location.search)) r.classList.add('motion');
+      // Kirish logotipi: birinchi ochilishda bir marta. Keyingi ochilishlarda, #bo‘lim havolasida va harakat kamaytirilganda ko‘rsatilmaydi
+      try {
+        if (!sessionStorage.milliyKirdi && !location.hash && r.classList.contains('motion') && !matchMedia('(prefers-reduced-motion: reduce)').matches) r.classList.add('kirmoqda');
+        sessionStorage.milliyKirdi = 1;
+      } catch (x) { /* xotira yopiq bo‘lsa, kirish logotipisiz ochiladi */ }
       // Skript yuklanmay qolsa, sahifa bir marta o‘zi qayta ochiladi. Yana bo‘lmasa, oddiy ko‘rinishga qaytadi va hamma matn o‘qiladi
       addEventListener('error', function (e) {
         if (!e.target || e.target.tagName !== 'SCRIPT') return;
@@ -84,6 +89,17 @@
     </symbol>
   </defs>
 </svg>
+
+<!-- Kirish: logotip chiziladi, yozuv ochiladi (1,3 soniya). Shu tashrifda faqat bir marta -->
+<div class="kirish" aria-hidden="true">
+  <svg class="kirish__belgi" viewBox="0 0 72 48"><g fill="none" stroke="currentColor" stroke-linejoin="round">
+    <path pathLength="1" stroke-width="4" d="M4 46V36C4 21 17 11 36 2.6 55 11 68 21 68 36v10"/>
+    <path pathLength="1" stroke-width="3.4" d="M14 46V37.4C14 26 23 18.4 36 12 49 18.4 58 26 58 37.4V46"/>
+    <path pathLength="1" stroke-width="3" d="M23 46v-7.2C23 31 28.5 25.6 36 21.4 43.5 25.6 49 31 49 38.8V46"/>
+    <path pathLength="1" stroke-width="2.6" d="M31 46v-5.6c0-4 2-7 5-9.4 3 2.4 5 5.4 5 9.400V46"/>
+  </g></svg>
+  <span class="kirish__yozuv"><span>MILLIY</span></span>
+</div>
 
 <a class="skip" href="#asosiy">Asosiy qismga o‘tish</a>
 <noscript><p class="notice">3D animatsiya bu oynada ishlamaydi. Sahifani Safari yoki Chrome’da oching.</p></noscript>
@@ -197,9 +213,8 @@
         </ul>
 
         <div class="finale">
-          <h2><span class="line"><span>Dasturxon tayyor</span></span></h2>
-          <p>Stolingiz sizni kutmoqda.</p>
-          <a class="btn btn--wine" href="#band-qilish"><svg aria-hidden="true"><use href="#i-cal"/></svg>Stol band qilish</a>
+          <h2><span class="line"><span>Dasturxonimiz <br>sizni kutmoqda.</span></span></h2>
+          <a class="btn btn--gold" href="#band-qilish"><svg aria-hidden="true"><use href="#i-cal"/></svg>Stol band qilish</a>
         </div>
       </div>
     </section>
@@ -222,6 +237,7 @@
             <p class="dish__sub">An’anaviy palov</p>
             <p class="dish__price">120 000 so‘m</p>
             <p class="dish__about" hidden>Katta qozonda, to‘y dasturxonidagidek damlangan palov.</p>
+            <p class="dish__made" hidden>Guruch, mol go‘shti, sariq sabzi, no‘xat, sarimsoq, zira.</p>
             <button class="dish__hit" type="button" data-book="0" aria-label="To‘y oshi: batafsil"></button>
           </article>
         </li>
@@ -232,6 +248,7 @@
             <p class="dish__sub">Mazali va o‘ziga xos</p>
             <p class="dish__price">110 000 so‘m</p>
             <p class="dish__about" hidden>Guruch, sabzi va go‘sht birga damlanadi, ta’mi to‘q va xushbo‘y.</p>
+            <p class="dish__made" hidden>Devzira guruchi, mol go‘shti, sabzi, piyoz, sarimsoq, zira.</p>
             <button class="dish__hit" type="button" data-book="1" aria-label="Farg‘ona oshi: batafsil"></button>
           </article>
         </li>
@@ -242,6 +259,7 @@
             <p class="dish__sub">Shahzoda ta’mi</p>
             <p class="dish__price">130 000 so‘m</p>
             <p class="dish__about" hidden>Qatlam-qatlam suziladi: guruch ustida sabzi, eng tepada go‘sht.</p>
+            <p class="dish__made" hidden>Guruch, mol go‘shti, sariq sabzi, piyoz, no‘xat, zira.</p>
             <button class="dish__hit" type="button" data-book="2" aria-label="Samarqand oshi: batafsil"></button>
           </article>
         </li>
@@ -252,6 +270,7 @@
             <p class="dish__sub">Tandirda yopilgan</p>
             <p class="dish__price">35 000 so‘m</p>
             <p class="dish__about" hidden>Qatlama xamir ichida qiyma go‘sht va piyoz.</p>
+            <p class="dish__made" hidden>Xamir, qiyma go‘sht, piyoz, zira, sedana.</p>
             <button class="dish__hit" type="button" data-book="3" aria-label="Tandir somsa: batafsil"></button>
           </article>
         </li>
@@ -262,6 +281,7 @@
             <p class="dish__sub">Nozik ta’m</p>
             <p class="dish__price">45 000 so‘m</p>
             <p class="dish__about" hidden>Yupqa xamirga o‘ralgan go‘sht va piyoz, bug‘da pishadi.</p>
+            <p class="dish__made" hidden>Yupqa xamir, qiyma go‘sht, piyoz, qora murch, zira.</p>
             <button class="dish__hit" type="button" data-book="4" aria-label="Manti: batafsil"></button>
           </article>
         </li>
@@ -272,6 +292,7 @@
             <p class="dish__sub">Issiq va mazali</p>
             <p class="dish__price">40 000 so‘m</p>
             <p class="dish__about" hidden>Go‘sht, sabzi va kartoshkali issiq sho‘rva.</p>
+            <p class="dish__made" hidden>Go‘sht, kartoshka, sabzi, piyoz, no‘xat, ko‘katlar.</p>
             <button class="dish__hit" type="button" data-book="5" aria-label="Sho‘rva: batafsil"></button>
           </article>
         </li>
@@ -294,7 +315,7 @@
       </div>
       <div class="place__copy">
         <h2 id="place-title">Restoran muhitini<br>his qiling</h2>
-        <p>Zamonaviy interyer va milliy bezaklar uyg‘unligida, siz uchun eng yaxshi atmosfera.</p>
+        <p>Zamonaviy interyer va milliy bezaklar uyg‘unligida unutilmas oqshom.</p>
         <a class="btn btn--line" href="#biz-haqimizda">Biz haqimizda<svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
       </div>
     </div>
@@ -319,7 +340,7 @@
       <div class="booking__text">
         <p class="eyebrow">Stol band qilish</p>
         <h2 id="book-title">Biz sizni kutib olamiz</h2>
-        <p>O‘zingiz va yaqinlaringiz uchun stol bron qiling.</p>
+        <p>O‘zingiz va yaqinlaringiz uchun stol band qiling.</p>
         <svg class="orn" aria-hidden="true"><use href="#i-orn"/></svg>
       </div>
 

@@ -115,7 +115,7 @@
     if ($('.book__list li')) return;
     $$('.menu__row .dish').forEach(function (d) {
       var li = document.createElement('li'), im = $('img', d).cloneNode(), box = document.createElement('div');
-      [['h3', 'h3'], ['.dish__about', 'p'], ['.dish__price', 'p']].forEach(function (p) {
+      [['h3', 'h3'], ['.dish__about', 'p'], ['.dish__made', 'p'], ['.dish__price', 'p']].forEach(function (p) {
         var s = $(p[0], d), n = document.createElement(p[1]);
         n.textContent = s.textContent; if (s.className) n.className = s.className;
         box.appendChild(n);
@@ -194,9 +194,9 @@
     function result(ok, d) {
       var t = new Date(d.sana + 'T00:00');
       var demo = !ok && !C.telefon;        // na server, na telefon: sahifa faqat namoyish uchun
-      $('.done__title').textContent = ok || demo ? 'Rahmat, ' + d.ism + '!' : d.ism + ', deyarli tayyor';
+      $('.done__title').textContent = ok ? 'Rahmat, ' + d.ism + '!' : demo ? 'Stol hali band qilinmadi' : d.ism + ', deyarli tayyor';
       $('.done__sum').textContent = (d.mehmonlar.indexOf('+') > 0 ? most + ' kishidan ko‘p' : d.mehmonlar + ' kishi') + ', ' + t.getDate() + '-' + OY[t.getMonth()] + ', ' + KUN[t.getDay()] + ', soat ' + d.vaqt + '.';
-      $('.done__note').textContent = ok ? 'So‘rovingiz bizga yetib keldi. Tasdiqlash uchun ' + d.telefon + ' raqamiga qo‘ng‘iroq qilamiz.' : demo ? 'Bu namoyish sahifasi: stol band qilinmadi, ma’lumotlaringiz hech qayerga yuborilmadi.' : 'Stol band bo‘lishi uchun bizga qo‘ng‘iroq qilib, shu ma’lumotlarni ayting.';
+      $('.done__note').textContent = ok ? 'So‘rovingiz bizga yetib keldi. Tasdiqlash uchun ' + d.telefon + ' raqamiga qo‘ng‘iroq qilamiz.' : demo ? 'Onlayn band qilish hozircha ulanmagan. Ma’lumotlaringiz hech qayerga yuborilmadi.' : 'Stol band bo‘lishi uchun bizga qo‘ng‘iroq qilib, shu ma’lumotlarni ayting.';
       form.hidden = true; done.hidden = false; done.focus({ preventScroll: true });
       if (motion) { gsap.from(done, { y: 30, opacity: 0, duration: .8, ease: 'power3.out' }); ScrollTrigger.refresh(); }
     }
@@ -472,7 +472,7 @@
     addEventListener('resize', function () { if (innerWidth !== w0 || !qol) { w0 = innerWidth; refresh(); } });
 
     /* Kirish harakati: matn va sarlavhaniki css/style.css da (skriptni kutmaydi), bu yerda taom, donalar va bug‘ */
-    gsap.timeline()
+    gsap.timeline({ delay: root.classList.contains('kirmoqda') ? Math.max(0, 1.05 - performance.now() / 1000) : 0 })
       .to(intro, { dish: 1, duration: 1.7, ease: 'none' }, .05)
       .to(intro, { bits: 1, duration: 1.8, ease: 'none' }, .5)
       .to(intro, { steam: 1, duration: 2.2, ease: 'none' }, 1);

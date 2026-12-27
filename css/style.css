@@ -81,6 +81,20 @@ address { font-style: normal; }
 .line { display: block; overflow: hidden; padding: .16em .1em .16em; margin: -.16em -.1em -.16em; }
 .line > span { display: block; }
 
+/* Kirish: faqat CSS, shuning uchun skript kechiksa ham o‘zi yopiladi */
+.kirish { display: none; }
+.kirmoqda .kirish { position: fixed; inset: 0; z-index: 90; display: grid; place-content: center; justify-items: center; gap: 20px; background: #210204; color: var(--gold); pointer-events: none; animation: kirish-ket .4s .95s ease-in-out forwards; }
+.kirish__belgi { width: clamp(110px, 12vw, 168px); height: auto; }
+.kirish__belgi path { stroke-dasharray: 1; animation: kirish-chiz .65s ease-in-out backwards; }
+.kirish__belgi path:nth-child(2) { animation-delay: .07s; }
+.kirish__belgi path:nth-child(3) { animation-delay: .14s; }
+.kirish__belgi path:nth-child(4) { animation-delay: .21s; }
+.kirish__yozuv { overflow: hidden; font-size: clamp(2rem, 3.4vw, 3.2rem); line-height: 1.2; letter-spacing: .06em; color: var(--gold-hi); }
+.kirish__yozuv > span { display: block; animation: kirish-yozuv .5s .4s var(--ease) backwards; }
+@keyframes kirish-chiz { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+@keyframes kirish-yozuv { from { transform: translateY(110%); } }
+@keyframes kirish-ket { to { opacity: 0; visibility: hidden; } }
+
 /* ---------- 2. Tugmalar ---------- */
 .btn {
   --h: 3em;
@@ -191,6 +205,14 @@ address { font-style: normal; }
 .motion .head:not([aria-hidden]) > :nth-child(n + 3) { animation-delay: .42s; }
 .motion .prop { animation: yorish 1.6s .2s ease-out backwards; }
 .motion .prop--cloth { animation-delay: .35s; }
+.kirmoqda.motion .hero h1 .line > span { animation-delay: 1.05s; }
+.kirmoqda.motion .hero h1 .line:nth-child(2) > span { animation-delay: 1.17s; }
+.kirmoqda.motion .hero h1 .line:nth-child(3) > span { animation-delay: 1.29s; }
+.kirmoqda.motion .hero__lead { animation-delay: 1.55s; }
+.kirmoqda.motion .hero .btns .btn:nth-child(1) { animation-delay: 1.64s; }
+.kirmoqda.motion .hero .btns .btn:nth-child(2) { animation-delay: 1.73s; }
+.kirmoqda.motion .head:not([aria-hidden]) > * { animation-delay: 1.15s; }
+.kirmoqda.motion .prop { animation-delay: 1.05s; }
 @keyframes qator { from { transform: translateY(115%) rotateX(-50deg); } }
 @keyframes chiqish { from { opacity: 0; transform: translateY(26px); } }
 @keyframes tushish { from { opacity: 0; transform: translateY(-18px); } }
@@ -240,8 +262,9 @@ address { font-style: normal; }
 .beats span { display: block; margin-top: .35em; }
 
 .finale { position: absolute; left: 50%; top: 14svh; width: min(92vw, 60rem); translate: -50% 0; text-align: center; }
-.finale h2 { font-size: clamp(2.7rem, min(6.4vw, 11.5svh), 7.5rem); line-height: 1; }
-.finale p { margin: .7em 0 1.4em; font-size: clamp(1.1rem, 1rem + .4vw, 1.5rem); color: var(--ink-soft); }
+.finale h2 { font-size: clamp(2.3rem, min(4.6vw, 8svh), 5.4rem); line-height: 1.04; }
+@media (min-width: 761px) { .finale br { display: none; } }
+.finale .btn { margin-top: 1.5em; }
 .motion .heritage, .motion .parts, .motion .finale, .motion .place__canvas { opacity: 0; }
 .motion .finale { pointer-events: none; }
 
@@ -371,6 +394,8 @@ dialog[open] { animation: rise .55s var(--ease); }
 .book__list img { width: 100%; height: auto; aspect-ratio: 1 / .92; object-fit: cover; border-radius: 14px; box-shadow: 0 0 0 1px var(--copper); }
 .book__list h3 { font-size: 1.5em; line-height: 1.12; }
 .book__list .dish__about { margin-top: .45em; color: #e6cdbe; line-height: 1.4; }
+.book__list .dish__made { margin-top: .4em; font-family: var(--sans); font-size: .92em; line-height: 1.4; color: var(--sand); }
+.book__list .dish__made::before { content: "Tarkibi: "; color: var(--gold); }
 .book__list .dish__price { margin-top: .7em; font-size: 1.15em; color: var(--gold-hi); }
 .book__list .dish__price::before { display: none; }
 .book__list li.is-picked { outline: 1px solid rgba(239, 181, 117, .6); outline-offset: 10px; }
@@ -454,7 +479,7 @@ dialog[open] { animation: rise .55s var(--ease); }
   .parts__lines circle { fill: #6a0c15; stroke: #f8e6d6; stroke-width: 1.5; }
   .beats li { bottom: 7svh; right: var(--gut); width: auto; max-width: 26rem; }
   .finale { top: 15svh; }
-  .finale h2 { font-size: clamp(3rem, 14.5vw, 7rem); }
+  .finale h2 { font-size: clamp(2.5rem, 11.4vw, 5.6rem); }
 
   .motion .place { height: 210svh; }
   .place__pin { height: auto; min-height: 0; padding-top: 74vw; background: linear-gradient(180deg, #2a0406 30%, #4a070b 62%, #1b0103); }
@@ -519,7 +544,7 @@ dialog[open] { animation: rise .55s var(--ease); }
   .beats li { padding: .8em 1.2em .9em; }
   .finale { top: calc(var(--head) + 1svh); }
   .finale h2 { font-size: 2.1rem; }
-  .finale p { margin: .1em 0 .55em; font-size: 1.05rem; }
+  .finale .btn { margin-top: .5em; }
   .booking__text h2 { font-size: 2.2rem; }
   .place__copy { width: 26vw; }
   .place__copy h2 { font-size: 1.5rem; }
