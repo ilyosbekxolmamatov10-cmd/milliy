@@ -9,7 +9,7 @@
   var clamp = function (v, a, b) { return v < a ? a : v > b ? b : v; };
   var smooth = function (v, a, b) { v = clamp((v - a) / (b - a), 0, 1); return v * v * (3 - 2 * v); };
   var window4 = function (v, a, b, c, d) { return smooth(v, a, b) * (1 - smooth(v, c, d)); };
-  var tikka = function () { return innerWidth <= 760 || innerWidth / innerHeight <= .8; };   // tik ekran
+  var tikka = function () { var n = innerWidth / innerHeight; return n <= .8 || innerWidth <= 760 && n <= 1.5; };   // tik ekran (css/style.css, 11-qism bilan bir xil)
   var lenis = null, motion = root.classList.contains('motion') && !!window.gsap && !!window.ScrollTrigger && !!window.MilliyFilm;
   if (!motion) root.classList.remove('motion');
 
@@ -247,12 +247,12 @@
 
   /* ==================== 3D film ==================== */
   var M = window.MilliyFilm, mob = tikka() && Math.min(innerWidth, innerHeight) <= 820;
-  var net = navigator.connection || {}, light = mob || net.saveData || /2g|3g/.test(net.effectiveType || '');
+  var net = navigator.connection || {}, light = mob || Math.min(innerWidth, innerHeight) <= 500 || net.saveData || /2g|3g/.test(net.effectiveType || '');
   var dir = light ? 'm' : 'd', step = light ? 2 : 1, pad = function (n) { return ('00' + n).slice(-3); };
   var TOTAL = 293, path = function (t) { return t <= 208 ? t : TOTAL - t; };
   var dirty = true, wake = function () { dirty = true; };
 
-  var frames = new M.Frames({ count: 209, step: step, end: TOTAL, path: path, parallel: light ? 6 : 8, reach: light ? 8 : 12, url: function (i) { return 'assets/film/' + dir + '/' + pad(i) + '.webp'; }, onready: wake });
+  var frames = new M.Frames({ count: 209, step: step, end: TOTAL, path: path, parallel: light ? 6 : 8, reach: light ? 8 : 12, url: function (i) { return 'assets/film/' + dir + '/' + pad(i) + '.webp'; }, onready: wake, onfull: function () { $$('.menu img, .place img').forEach(function (im) { im.loading = 'eager'; }); } });
   var filmBox = $('.film'), canvas = $('.film__canvas'), film = null;
   frames.start();                          // kadrlar boshqa rasmlarni kutmaydi
 
@@ -467,9 +467,9 @@
     refresh();
     root.classList.add('film-on');
     gsap.ticker.add(tick);
-    var w0 = innerWidth;
+    var w0 = innerWidth, qol = mob || matchMedia('(hover: none)').matches;   // telefonda manzil qatori yashirinsa, sahna sakramaydi
     ScrollTrigger.addEventListener('refresh', refresh);
-    addEventListener('resize', function () { if (innerWidth !== w0 || !mob) { w0 = innerWidth; refresh(); } });
+    addEventListener('resize', function () { if (innerWidth !== w0 || !qol) { w0 = innerWidth; refresh(); } });
 
     /* Kirish harakati: matn va sarlavhaniki css/style.css da (skriptni kutmaydi), bu yerda taom, donalar va bug‘ */
     gsap.timeline()

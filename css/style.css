@@ -41,7 +41,9 @@
   --gut: 9.2vw;
   --edge: 3.3vw;
   --head: clamp(66px, 5.9vw, 96px);
-  --film: min(72vw, 116svh);
+  --film: min(72vw, 116svh);        /* taom rasmining tomoni */
+  --dish-x: 64vw; --dish-y: 64svh;  /* taomning birinchi ekrandagi joyi */
+  --V: max(100svh, 560px);          /* birinchi ekran balandligi, film vaqti shunga bog‘langan */
   --ease: cubic-bezier(.2, .7, .1, 1);
 }
 
@@ -153,7 +155,7 @@ address { font-style: normal; }
    Qatlamlar (.story ichida): 1 fon, 2 orqadagi buyumlar, 3 film, 4 matn, 5 oldindagi donalar.
    .hero va .tale ga z-index/transform berilmaydi, aks holda qatlamlar aralashadi. */
 .story { position: relative; isolation: isolate; background: var(--night); overflow-x: clip; }   /* clip: laganning cheti telefonda sahifani kengaytirmaydi */
-.hero { position: relative; height: 100svh; min-height: 560px; }
+.hero { position: relative; height: var(--V); }
 .hero__bg { position: absolute; inset: 0; z-index: 1; overflow: hidden; background: linear-gradient(100deg, #180001 8%, #230105 46%, #330508 100%); }
 .hero__photo { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
 .hero__bg::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, rgba(20, 0, 1, .92) 4%, rgba(20, 0, 1, .55) 30%, rgba(20, 0, 1, 0) 58%), linear-gradient(0deg, rgba(16, 0, 1, .55), rgba(16, 0, 1, 0) 30%); }
@@ -165,7 +167,7 @@ address { font-style: normal; }
 .prop--teapot { width: 34vw; right: -12.5vw; bottom: 26svh; filter: brightness(.84) saturate(.95) blur(.7px); }
 .prop--cloth { width: 47vw; right: -17vw; bottom: -9svh; filter: brightness(.86); -webkit-mask-image: linear-gradient(78deg, transparent 4%, #000 36%); mask-image: linear-gradient(78deg, transparent 4%, #000 36%); }
 
-.hero__dish { position: absolute; z-index: 3; display: block; width: var(--film); aspect-ratio: 1; left: calc(64vw - var(--film) / 2); top: calc(64svh - .74 * var(--film)); pointer-events: none; }
+.hero__dish { position: absolute; z-index: 3; display: block; width: var(--film); aspect-ratio: 1; left: calc(var(--dish-x) - var(--film) / 2); top: calc(var(--dish-y) - .74 * var(--film)); pointer-events: none; }
 .hero__dish img { width: 100%; height: 100%; }
 .motion .hero__dish { visibility: hidden; animation: zaxira 0s 4s forwards; }
 .film-on .hero__dish { animation: none; }
@@ -209,7 +211,7 @@ address { font-style: normal; }
 /* ---------- 5. Hikoya ---------- */
 .tale { position: relative; color: var(--ink); }
 .tale::before { content: ""; position: absolute; inset: 0; z-index: 1; background: var(--cream); }
-.motion .tale { height: 560svh; }
+.motion .tale { height: calc(var(--V) * 4.6 + 100svh); }   /* past ekranda (yotqizilgan telefon) ham film oxirigacha yetadi */
 .tale__bg { position: sticky; top: 0; z-index: 1; height: 100lvh; margin-bottom: -100lvh; background: linear-gradient(90deg, var(--cream) 0 40%, rgba(243, 224, 207, .66) 74%), url("../assets/img/heritage-bg.webp") right center / cover no-repeat; }
 .tale__pin { position: sticky; top: 0; z-index: 4; height: 100svh; }
 .tale__still { display: none; }
@@ -416,10 +418,9 @@ dialog[open] { animation: rise .55s var(--ease); }
   .hero .btns { flex-direction: column; align-items: stretch; width: max-content; gap: 12px; }
 }
 
-/* Tik turgan ekran: telefon va planshet */
-@media (max-width: 760px), (max-aspect-ratio: 4/5) {
-  :root { --gut: 20px; --edge: 20px; --film: min(130vw, 74svh); }
-  .hero__dish { left: calc(56vw - var(--film) / 2); top: calc(77svh - .74 * var(--film)); }
+/* Tik turgan ekran: telefon va planshet. Avval 3D sahnalar (ekran nisbatiga qarab), pastda oddiy bo'limlar (kenglikka qarab) */
+@media (max-width: 760px) and (max-aspect-ratio: 3/2), (max-aspect-ratio: 4/5) {
+  :root { --film: min(130vw, 74svh); --dish-x: 56vw; --dish-y: 77svh; }
   .hero__copy { top: calc(var(--head) + 3.2svh); translate: none; right: var(--gut); }
   .hero h1 { font-size: clamp(3.3rem, min(17.4vw, 10.4svh), 9rem); }
   .hero__lead { margin-top: .95em; }
@@ -455,13 +456,6 @@ dialog[open] { animation: rise .55s var(--ease); }
   .finale { top: 15svh; }
   .finale h2 { font-size: clamp(3rem, 14.5vw, 7rem); }
 
-  .menu__intro { display: block; }
-  .menu__intro .btn { margin-top: 1.4rem; }
-  .menu__in { gap: 34px; }
-  .menu__row { display: flex; gap: 14px; margin: 0 calc(var(--edge) * -1); padding: 6px var(--edge) 22px; overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding: var(--edge); scrollbar-width: none; }
-  .menu__row::-webkit-scrollbar { display: none; }
-  .dish { flex: 0 0 min(66vw, 300px); scroll-snap-align: start; }
-
   .motion .place { height: 210svh; }
   .place__pin { height: auto; min-height: 0; padding-top: 74vw; background: linear-gradient(180deg, #2a0406 30%, #4a070b 62%, #1b0103); }
   .motion .place__pin { height: 100svh; padding-top: 0; }
@@ -473,6 +467,16 @@ dialog[open] { animation: rise .55s var(--ease); }
   html:not(.motion) .place__copy { position: relative; left: 0; right: 0; bottom: 0; padding: 24px var(--gut) 56px; }
   .place__copy h2 { font-size: clamp(2.2rem, 10vw, 4rem); }
   .place__copy p { max-width: 17em; }
+}
+
+@media (max-width: 760px), (max-aspect-ratio: 4/5) {
+  :root { --gut: 20px; --edge: 20px; }
+  .menu__intro { display: block; }
+  .menu__intro .btn { margin-top: 1.4rem; }
+  .menu__in { gap: 34px; }
+  .menu__row { display: flex; gap: 14px; margin: 0 calc(var(--edge) * -1); padding: 6px var(--edge) 22px; overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding: var(--edge); scrollbar-width: none; }
+  .menu__row::-webkit-scrollbar { display: none; }
+  .dish { flex: 0 0 min(66vw, 300px); scroll-snap-align: start; }
 
   .booking { padding: 92px 0 104px; }
   .booking__text { text-align: left; }
@@ -486,7 +490,7 @@ dialog[open] { animation: rise .55s var(--ease); }
   .field--date, .field--time { grid-column: span 6; }
   .form__send { justify-self: stretch; }
 
-  .foot__in { flex-direction: column; align-items: flex-start; gap: 24px; padding-top: 48px; }
+  .foot__in { display: flex; flex-direction: column; align-items: flex-start; gap: 24px; padding-top: 48px; }
   .foot__nav { flex-wrap: wrap; gap: 4px 22px; }
   .foot__info { flex-direction: column; align-items: flex-start; gap: 6px; }
   .foot__soc { margin-left: -9px; }
@@ -496,6 +500,30 @@ dialog[open] { animation: rise .55s var(--ease); }
   .book__list { grid-template-columns: 1fr; }
   .book__list li { grid-template-columns: 42% 1fr; gap: 16px; }
   .book__list h3 { font-size: 1.32em; }
+}
+/* Past ekran: yotqizilgan telefon */
+@media (max-height: 500px) and (min-aspect-ratio: 4/5) {
+  :root { --V: max(100svh, 320px); --head: 58px; --film: min(60vw, 106svh); --dish-x: 69vw; }
+  .btn { --h: 2.7em; }
+  .hero__copy { top: 57%; }
+  .hero h1 { font-size: clamp(2.4rem, 13.4svh, 3.6rem); }
+  .hero__lead { margin-top: .7em; font-size: 1.08rem; }
+  .hero .btns { flex-direction: row; width: auto; margin-top: .9rem; gap: 10px; }
+  .heritage { top: 57%; }
+  .heritage h2 { font-size: 1.5rem; }
+  .heritage__gold { white-space: normal; }
+  .heritage p { margin-top: .7em; font-size: 1rem; line-height: 1.4; }
+  .heritage .orn { display: none; }
+  .parts h3 { font-size: 1.35rem; }
+  .parts__list li { font-size: 1rem; }
+  .beats li { padding: .8em 1.2em .9em; }
+  .finale { top: calc(var(--head) + 1svh); }
+  .finale h2 { font-size: 2.1rem; }
+  .finale p { margin: .1em 0 .55em; font-size: 1.05rem; }
+  .booking__text h2 { font-size: 2.2rem; }
+  .place__copy { width: 26vw; }
+  .place__copy h2 { font-size: 1.5rem; }
+  .place__copy p { font-size: 1rem; }
 }
 @media (max-width: 420px) { .hero .btn { padding: 0 1.05em; } .head__cta { padding: 0 1em; font-size: 1rem; } }
 @media (max-width: 380px) { .head__cta svg { display: none; } .logo { font-size: 1.25rem; } }

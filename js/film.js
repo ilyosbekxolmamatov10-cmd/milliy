@@ -29,6 +29,7 @@
     this.parallel = o.parallel || 6;
     this.reach = o.reach || 12;          // nechta kadr oldindan ochiladi
     this.onready = o.onready || function () {};
+    this.onfull = o.onfull;               // hamma kadr yuklangach bir marta chaqiriladi
     this.src = {};                        // yuklangan fayllar (Blob yoki Image)
     this.state = {};                      // 1 yuklanmoqda, 2 tayyor, 3 xato
     this.miss = {};                       // yuklanmay qolganlar: necha marta urinildi
@@ -67,7 +68,7 @@
     var self = this;
     while (!this.held && this.active < this.parallel) {
       var i = this.next();
-      if (i < 0) return;
+      if (i < 0) { if (this.onfull && this.loaded > this.last / this.step) { var f = this.onfull; this.onfull = null; f(); } return; }
       this.active++; this.state[i] = 1;
       (function (k) {
         var job = HTTP ? fetch(self.url(k)).then(function (r) { if (!r.ok) throw new Error(r.status); return r.blob(); }) : image(self.url(k));
