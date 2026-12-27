@@ -252,7 +252,7 @@
   var TOTAL = 293, path = function (t) { return t <= 208 ? t : TOTAL - t; };
   var dirty = true, wake = function () { dirty = true; };
 
-  var frames = new M.Frames({ count: 209, step: step, end: TOTAL, path: path, parallel: light ? 6 : 8, reach: light ? 8 : 12, url: function (i) { return 'assets/film/' + dir + '/' + pad(i) + '.webp'; }, onready: wake, onfull: function () { $$('.menu img, .place img').forEach(function (im) { im.loading = 'eager'; }); } });
+  var frames = new M.Frames({ count: 209, step: step, end: TOTAL, path: path, parallel: light ? 6 : 8, reach: light ? 8 : 12, url: function (i) { return 'assets/film/' + dir + '/' + pad(i) + '.webp'; }, onready: wake, onrough: function () { $$('.menu img, .place img').forEach(function (im) { im.fetchPriority = 'high'; im.loading = 'eager'; }); } });   // tez pastga tushgan mehmon bo‘sh menyu ko‘rmaydi
   var filmBox = $('.film'), canvas = $('.film__canvas'), film = null;
   frames.start();                          // kadrlar boshqa rasmlarni kutmaydi
 
@@ -357,13 +357,16 @@
 
   var props = $$('.prop'), steam = $('.steam'), steams = $$('.steam video'), heritage = $('.heritage'), parts = $('.parts'), partsH = $('.parts h3');
   var words = $$('.words span'), beats = $$('.beats li'), finale = $('.finale'), finLine = $('.finale .line > span'), finRest = $$('.finale p, .finale .btn');
+  /* Ba’zi telefonlarda (iPhone “kam quvvat” rejimi, trafikni tejash) video o‘zi boshlanmaydi. Unda o‘rniga o‘zi harakatlanadigan rasm turadi */
+  function play(v, no) { var p = v.parentNode && v.play(); if (p) p.catch(function (e) { if (e.name !== 'AbortError') no(); }); }
+  function swap(v, src) { if (!v.parentNode) return; var im = new Image(); im.alt = ''; im.className = v.className; im.src = src; v.parentNode.replaceChild(im, v); }
   steams[1].addEventListener('loadedmetadata', function () { steams[1].currentTime = 1.9; });
   steams[0].addEventListener('canplaythrough', function () { if (wasSteam) steamPlay(true); }, { once: true });
   function steamPlay(on) {                 // ikkinchi bug‘ birinchisi yuklangach, tayyor fayldan ochiladi
     steams.forEach(function (v, i) {
       if (!on) { v.pause(); return; }
       if (i && steams[0].readyState < 3) return;
-      var p = v.play(); if (p) p.catch(function () {});
+      play(v, function () { steams.forEach(function (w) { swap(w, steams[0].getAttribute('data-src')); }); });
     });
   }
   var intro = { dish: 0, bits: 0, steam: 0 }, sPrev = -1, tPrev = -1, wasSteam = null;
@@ -435,7 +438,7 @@
     var y = scrollY, a = placeTop - V * .75, b = placeEnd - V;
     if (y > placeTop - V * 3.2) roomFrames.start();
     var vis = y > placeTop - V * 1.1 && y < placeEnd + V * .1;
-    if (vis !== lampOn) { lampOn = vis; if (vis) { var p = lantern.play(); if (p) p.catch(function () {}); } else lantern.pause(); }
+    if (vis !== lampOn) { lampOn = vis; if (vis) play(lantern, function () { swap(lantern, lantern.poster); }); else lantern.pause(); }
     if (!vis) return;
     var p2 = clamp((y - a) / (b - a), 0, 1), f = p2 * 61;
     // Yurganda ikki kadr aralashadi, to‘xtaganda eng yaqin butun kadrga o‘tirib tiniqlashadi

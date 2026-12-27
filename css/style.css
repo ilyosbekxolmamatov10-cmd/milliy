@@ -301,7 +301,10 @@ address { font-style: normal; }
 .place__view { position: absolute; inset: 0 auto 0 0; width: 73vw; -webkit-mask-image: linear-gradient(90deg, #000 66%, transparent 98%); mask-image: linear-gradient(90deg, #000 66%, transparent 98%); }
 .place__still, .place__canvas { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 63% 50%; filter: brightness(1.1) contrast(1.1) saturate(1.06); }
 .place__lantern { position: absolute; left: 94vw; translate: -50% 0; top: -2svh; height: min(76svh, 46vw); aspect-ratio: 3 / 4; mix-blend-mode: screen; pointer-events: none; -webkit-mask-image: linear-gradient(90deg, transparent, #000 34%), linear-gradient(#000 70%, transparent); mask-image: linear-gradient(90deg, transparent, #000 34%), linear-gradient(#000 70%, transparent); -webkit-mask-composite: source-in; mask-composite: intersect; }
-.place__lantern video { width: 100%; height: 100%; object-fit: cover; }
+.place__lantern video, .place__lantern img { width: 100%; height: 100%; object-fit: cover; }
+.place__lantern img { transform-origin: 50% -10%; animation: chayqal 4.6s ease-in-out infinite alternate; }   /* video boshlanmasa, o‘rniga tebranib turgan rasm */
+@keyframes chayqal { from { rotate: -2.2deg; } to { rotate: 2.2deg; } }
+video::-webkit-media-controls-start-playback-button { display: none; }
 .place__copy { position: absolute; left: 66.2vw; top: 50%; width: min(22vw, 480px); translate: 0 -50%; }
 .place__copy h2 { font-size: clamp(1.9rem, 2.6vw, 4rem); line-height: 1.06; white-space: nowrap; }
 .place__copy p { margin-top: 1em; color: #ecd6c6; line-height: 1.42; text-wrap: balance; }
