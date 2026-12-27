@@ -111,19 +111,23 @@
   });
   $$('.head__burger').forEach(function (b) { b.addEventListener('click', function () { openDialog(drawer); }); });
 
-  $$('.menu__row .dish').forEach(function (d) {
-    var li = document.createElement('li'), im = $('img', d).cloneNode(), box = document.createElement('div');
-    [['h3', 'h3'], ['.dish__about', 'p'], ['.dish__price', 'p']].forEach(function (p) {
-      var s = $(p[0], d), n = document.createElement(p[1]);
-      n.textContent = s.textContent; if (s.className) n.className = s.className;
-      box.appendChild(n);
+  function fillBook() {                    // to‘liq menyu birinchi ochilganda yig‘iladi, rasmlari oldindan yuklanmaydi
+    if ($('.book__list li')) return;
+    $$('.menu__row .dish').forEach(function (d) {
+      var li = document.createElement('li'), im = $('img', d).cloneNode(), box = document.createElement('div');
+      [['h3', 'h3'], ['.dish__about', 'p'], ['.dish__price', 'p']].forEach(function (p) {
+        var s = $(p[0], d), n = document.createElement(p[1]);
+        n.textContent = s.textContent; if (s.className) n.className = s.className;
+        box.appendChild(n);
+      });
+      li.appendChild(im); li.appendChild(box);
+      $('.book__list').appendChild(li);
     });
-    li.appendChild(im); li.appendChild(box);
-    $('.book__list').appendChild(li);
-  });
+  }
   document.addEventListener('click', function (e) {
     var b = e.target.closest('[data-book]'), all = b && b.classList.contains('btn');
     if (!b) return;
+    fillBook();
     var items = $$('.book__list li'), i = +b.dataset.book;
     items.forEach(function (li, k) { li.classList.toggle('is-picked', !all && k === i); });
     openDialog(book);
@@ -211,6 +215,16 @@
     $('[data-edit]').addEventListener('click', function () { done.hidden = true; form.hidden = false; F.ism.focus(); });
   })();
 
+  /* ==================== 3D’ni yoqish va o‘chirish ====================
+     3D hamma qurilmada yoqiq. Qurilmasida harakatni kamaytirgan mehmonga uni o‘chirish yo‘li ko‘rsatiladi */
+  var calm = matchMedia('(prefers-reduced-motion: reduce)').matches, off = /[?&]3d=0/.test(location.search);
+  if (calm && motion || off) {
+    var sw = document.createElement('a');
+    sw.className = 'notice'; sw.href = motion ? '?3d=0' : '?3d=1';
+    sw.innerHTML = motion ? 'Harakat bezovta qilsa, <b>animatsiyani o‘chiring</b>' : 'Animatsiya o‘chirilgan. <b>3D’ni yoqish</b>';
+    document.body.insertBefore(sw, document.body.children[1]);
+  }
+
   /* ==================== Harakatsiz rejim ==================== */
   measure();
   if (!motion) {
@@ -224,7 +238,7 @@
 
   /* ==================== Silliq scroll ==================== */
   gsap.registerPlugin(ScrollTrigger);
-  if (window.Lenis) {
+  if (window.Lenis && !calm) {
     lenis = new Lenis({ lerp: .115, wheelMultiplier: 1 });
     lenis.on('scroll', ScrollTrigger.update);
     gsap.ticker.add(function (t) { lenis.raf(t * 1000); });
@@ -238,8 +252,9 @@
   var TOTAL = 293, path = function (t) { return t <= 208 ? t : TOTAL - t; };
   var dirty = true, wake = function () { dirty = true; };
 
-  var frames = new M.Frames({ count: 209, step: step, end: TOTAL, path: path, parallel: light ? 4 : 6, reach: light ? 8 : 12, url: function (i) { return 'assets/film/' + dir + '/' + pad(i) + '.webp'; }, onready: wake });
+  var frames = new M.Frames({ count: 209, step: step, end: TOTAL, path: path, parallel: light ? 6 : 8, reach: light ? 8 : 12, url: function (i) { return 'assets/film/' + dir + '/' + pad(i) + '.webp'; }, onready: wake });
   var filmBox = $('.film'), canvas = $('.film__canvas'), film = null;
+  frames.start();                          // kadrlar boshqa rasmlarni kutmaydi
 
   /* Silliq kalit nuqtalar (monoton kubik): keskin tezlik o‘zgarishi yo‘q */
   function track(keys) {
@@ -329,7 +344,7 @@
   BITS.forEach(function (b, i) {
     if (mob && (i % 3 === 1 || i === 8)) return;
     var im = new Image(), k = mob ? 2.1 : 1, back = b[4] > -.17;
-    im.src = 'assets/img/sp-' + b[0] + '.webp'; im.alt = '';
+    im.fetchPriority = 'low'; im.src = 'assets/img/sp-' + b[0] + '.webp'; im.alt = '';
     im.className = 'bit ' + (back ? 'bit--back' : 'bit--front');
     im.style.cssText = 'left:' + (mob ? (b[1] - 27) * 1.35 : b[1]) + '%;top:' + (mob ? 46 + b[2] * .5 : b[2]) + '%;width:' + (b[3] * k) + 'vw;' + (b[6] ? 'filter:blur(' + b[6] + 'px);' : '') + 'animation-delay:' + (-i * 1.37) + 's;animation-duration:' + (7 + i % 5) + 's';
     bitsBox.appendChild(im);
@@ -343,14 +358,23 @@
   var props = $$('.prop'), steam = $('.steam'), steams = $$('.steam video'), heritage = $('.heritage'), parts = $('.parts'), partsH = $('.parts h3');
   var words = $$('.words span'), beats = $$('.beats li'), finale = $('.finale'), finLine = $('.finale .line > span'), finRest = $$('.finale p, .finale .btn');
   steams[1].addEventListener('loadedmetadata', function () { steams[1].currentTime = 1.9; });
+  steams[0].addEventListener('canplaythrough', function () { if (wasSteam) steamPlay(true); }, { once: true });
+  function steamPlay(on) {                 // ikkinchi bug‘ birinchisi yuklangach, tayyor fayldan ochiladi
+    steams.forEach(function (v, i) {
+      if (!on) { v.pause(); return; }
+      if (i && steams[0].readyState < 3) return;
+      var p = v.play(); if (p) p.catch(function () {});
+    });
+  }
   var intro = { dish: 0, bits: 0, steam: 0 }, sPrev = -1, tPrev = -1, wasSteam = null;
   var put = function (el, o, tr) { if (el._o !== o) { el._o = o; el.style.opacity = o; } if (tr != null && el._t !== tr) { el._t = tr; el.style.transform = tr; } };
   var WORDS = [[2.72, 2.96, 3.16, 3.34], [3.26, 3.44, 3.62, 3.8], [3.72, 3.88, 4.12, 4.28]], BEATS = [[2.9, 3.0, 3.2, 3.29], [3.36, 3.45, 3.64, 3.73], [3.8, 3.89, 4.12, 4.21]];
 
   function storyFrame(time) {
     var y = scrollY, s = y / V, live = s < 6.8;
+    frames.hold(s > 5.7 && roomFrames.loaded < 62);
     mouse.x += (mouse.tx - mouse.x) * .07; mouse.y += (mouse.ty - mouse.y) * .07;
-    if (!live) { if (wasSteam !== false) { wasSteam = false; steams.forEach(function (v) { v.pause(); }); } return; }
+    if (!live) { if (wasSteam !== false) { wasSteam = false; steamPlay(false); } return; }
 
     /* Kirish qatlamlari */
     if (s < 1.6) {
@@ -364,7 +388,7 @@
     }
     var so = intro.steam * (1 - smooth(s, .06, .3));
     put(steam, so.toFixed(3));
-    if ((so > .01) !== wasSteam) { wasSteam = so > .01; steams.forEach(function (v) { if (wasSteam) { var p = v.play(); if (p) p.catch(function () {}); } else v.pause(); }); }
+    if ((so > .01) !== wasSteam) { wasSteam = so > .01; steamPlay(wasSteam); }
 
     /* Film */
     var hover = window4(s, .9, 1.1, 2.3, 2.55), t = T(s) + Math.sin(time * .85) * 1.5 * hover;
@@ -438,22 +462,17 @@
   }
   function tick(time) { storyFrame(time); roomFrame(); drawHead(scrollY); }
 
-  Promise.all([M.image('assets/img/plate' + (light ? '-m' : '') + '.webp'), M.image('assets/img/dish' + (light ? '-m' : '') + '.webp')]).then(function (im) {
+  Promise.all([M.image('assets/img/plate' + (light ? '-m' : '') + '.webp', 3), M.image('assets/img/dish' + (light ? '-m' : '') + '.webp', 3)]).then(function (im) {
     film = new M.Film(canvas, frames, { plate: im[0], dish: im[1] });
     refresh();
-    frames.start();
     root.classList.add('film-on');
     gsap.ticker.add(tick);
     var w0 = innerWidth;
     ScrollTrigger.addEventListener('refresh', refresh);
     addEventListener('resize', function () { if (innerWidth !== w0 || !mob) { w0 = innerWidth; refresh(); } });
 
-    /* Kirish harakati */
-    var tl = gsap.timeline({ defaults: { ease: 'power3.out' } });
-    tl.from('.hero h1 .line > span', { yPercent: 115, rotateX: -50, transformOrigin: '50% 100%', duration: 1.25, stagger: .12, ease: 'power4.out' }, .1)
-      .from('.hero__lead, .hero .btns .btn', { y: 26, opacity: 0, duration: .9, stagger: .09 }, .62)
-      .from('.head:not([aria-hidden]) > *', { y: -18, opacity: 0, duration: .8, stagger: .06, clearProps: 'all' }, .3)
-      .from('.prop', { opacity: 0, duration: 1.6, stagger: .15 }, .2)
+    /* Kirish harakati: matn va sarlavhaniki css/style.css da (skriptni kutmaydi), bu yerda taom, donalar va bug‘ */
+    gsap.timeline()
       .to(intro, { dish: 1, duration: 1.7, ease: 'none' }, .05)
       .to(intro, { bits: 1, duration: 1.8, ease: 'none' }, .5)
       .to(intro, { steam: 1, duration: 2.2, ease: 'none' }, 1);

@@ -18,17 +18,31 @@
   <meta name="robots" content="noindex">
   <link rel="icon" type="image/svg+xml" href="assets/img/favicon.svg">
 
-  <link rel="preload" as="font" type="font/woff2" href="assets/fonts/newsreader.woff2" crossorigin>
+  <!-- Birinchi navbatda: taom, lagan, shrift va skriptlar. Qolgan hammasi ulardan keyin yuklanadi -->
   <link rel="preload" as="image" type="image/webp" href="assets/img/dish.webp" media="(min-width: 761px)" fetchpriority="high">
   <link rel="preload" as="image" type="image/webp" href="assets/img/dish-m.webp" media="(max-width: 760px)" fetchpriority="high">
+  <link rel="preload" as="image" type="image/webp" href="assets/img/plate.webp" media="(min-width: 761px)" fetchpriority="high">
+  <link rel="preload" as="image" type="image/webp" href="assets/img/plate-m.webp" media="(max-width: 760px)" fetchpriority="high">
+  <link rel="preload" as="font" type="font/woff2" href="assets/fonts/newsreader-lotin.woff2" crossorigin>
   <link rel="stylesheet" href="css/style.css">
   <script>
-    /* Harakatni kamaytirish so‘ralmagan bo‘lsa, 3D scroll rejimi yoqiladi */
+    /* 3D scroll hamma qurilmada yoqiq. O‘chirish uchun manzil oxiriga ?3d=0 yoziladi (pastdagi eslatma ham shuni ochadi) */
     (function (r) {
       r.classList.add('js');
-      if (!matchMedia('(prefers-reduced-motion: reduce)').matches) r.classList.add('motion');
-      // Biror skript yuklanmay qolsa, sahifa oddiy ko‘rinishga qaytadi va hamma matn o‘qiladi
-      addEventListener('error', function (e) { if (e.target && e.target.tagName === 'SCRIPT') r.classList.remove('motion'); }, true);
+      if (!/[?&]3d=0/.test(location.search)) r.classList.add('motion');
+      // Skript yuklanmay qolsa, sahifa bir marta o‘zi qayta ochiladi. Yana bo‘lmasa, oddiy ko‘rinishga qaytadi va hamma matn o‘qiladi
+      addEventListener('error', function (e) {
+        if (!e.target || e.target.tagName !== 'SCRIPT') return;
+        if (/main\.js/.test(e.target.src)) r.classList.remove('motion');
+        try { if (!sessionStorage.milliyQayta) { sessionStorage.milliyQayta = 1; location.reload(); } } catch (x) { /* xotira yopiq bo‘lsa, shunday qoladi */ }
+      }, true);
+      // Eski telefonlar svh o‘lchovini bilmaydi: ularga uslub vh bilan qayta beriladi
+      if (!(window.CSS && CSS.supports('height', '1svh')) && window.fetch) fetch('css/style.css').then(function (f) { return f.text(); }).then(function (t) {
+        var s = document.createElement('style');
+        s.textContent = t.replace(/(\d)[sl]vh/g, '$1vh').replace(/\.\.\/assets/g, 'assets');
+        document.head.appendChild(s);
+        if (window.ScrollTrigger) ScrollTrigger.refresh();
+      }).catch(function () {});
     })(document.documentElement);
   </script>
 </head>
@@ -72,6 +86,7 @@
 </svg>
 
 <a class="skip" href="#asosiy">Asosiy qismga o‘tish</a>
+<noscript><p class="notice">3D animatsiya bu oynada ishlamaydi. Sahifani Safari yoki Chrome’da oching.</p></noscript>
 
 <!-- Sarlavha: och va to‘q fonlar uchun nusxasini js/main.js yaratadi -->
 <header class="head" data-tone="light">
@@ -99,8 +114,8 @@
       <canvas class="film__canvas"></canvas>
     </div>
     <div class="steam" aria-hidden="true">
-      <video class="steam__v" src="assets/video/bug.mp4" muted loop playsinline preload="auto" tabindex="-1"></video>
-      <video class="steam__v steam__v--2" src="assets/video/bug.mp4" muted loop playsinline preload="auto" tabindex="-1"></video>
+      <video class="steam__v" src="assets/video/bug.mp4" muted loop playsinline preload="none" tabindex="-1"></video>
+      <video class="steam__v steam__v--2" src="assets/video/bug.mp4" muted loop playsinline preload="none" tabindex="-1"></video>
     </div>
 
     <section class="hero" id="bosh-sahifa" aria-labelledby="hero-title">
@@ -110,11 +125,20 @@
           <img class="hero__photo" src="assets/img/backdrop.webp" alt="" width="1920" height="1080">
         </picture>
         <span class="hero__glow"></span>
-        <img class="hero__ornament" src="assets/img/ornament.webp" alt="" width="900" height="900">
+        <picture>
+          <source media="(max-width: 760px)" srcset="assets/img/ornament-m.webp">
+          <img class="hero__ornament" src="assets/img/ornament.webp" alt="" width="900" height="900" fetchpriority="low">
+        </picture>
       </div>
       <div class="hero__props" aria-hidden="true">
-        <img class="prop prop--teapot" data-depth=".10" src="assets/img/teapot.webp" alt="" width="820" height="599">
-        <img class="prop prop--cloth" data-depth=".05" src="assets/img/cloth.webp" alt="" width="1100" height="617">
+        <picture>
+          <source media="(max-width: 760px)" srcset="assets/img/teapot-m.webp">
+          <img class="prop prop--teapot" data-depth=".10" src="assets/img/teapot.webp" alt="" width="820" height="599" fetchpriority="low">
+        </picture>
+        <picture>
+          <source media="(max-width: 760px)" srcset="assets/img/cloth-m.webp">
+          <img class="prop prop--cloth" data-depth=".05" src="assets/img/cloth.webp" alt="" width="1100" height="617" fetchpriority="low">
+        </picture>
       </div>
       <div class="bits" aria-hidden="true"></div>
       <picture class="hero__dish">
@@ -259,7 +283,10 @@
   <section class="place" id="restoran" aria-labelledby="place-title">
     <div class="place__pin">
       <div class="place__view">
-        <img class="place__still" src="assets/interyer/d/000.webp" alt="Restoran zali: o‘ymakor yog‘och panjaralar, qizil va krem rang o‘rindiqlar, to‘rda yoritilgan MILLIY yozuvi" width="1280" height="1000" loading="lazy">
+        <picture>
+          <source media="(max-width: 760px)" srcset="assets/interyer/m/000.webp">
+          <img class="place__still" src="assets/interyer/d/000.webp" alt="Restoran zali: o‘ymakor yog‘och panjaralar, qizil va krem rang o‘rindiqlar, to‘rda yoritilgan MILLIY yozuvi" width="1280" height="1000" loading="lazy">
+        </picture>
         <canvas class="place__canvas" aria-hidden="true"></canvas>
       </div>
       <div class="place__lantern" aria-hidden="true">
@@ -275,9 +302,18 @@
 
   <!-- 5. Stol band qilish -->
   <section class="booking" id="band-qilish" aria-labelledby="book-title">
-    <img class="booking__mint" src="assets/img/mint.webp" alt="" width="620" height="407" loading="lazy">
-    <img class="booking__arch" src="assets/img/arch.webp" alt="" width="700" height="1246" loading="lazy">
-    <img class="booking__basil" src="assets/img/mint.webp" alt="" width="620" height="407" loading="lazy">
+    <picture>
+      <source media="(max-width: 760px)" srcset="assets/img/mint-m.webp">
+      <img class="booking__mint" src="assets/img/mint.webp" alt="" width="620" height="407" loading="lazy">
+    </picture>
+    <picture>
+      <source media="(max-width: 760px)" srcset="assets/img/arch-m.webp">
+      <img class="booking__arch" src="assets/img/arch.webp" alt="" width="700" height="1246" loading="lazy">
+    </picture>
+    <picture>
+      <source media="(max-width: 760px)" srcset="assets/img/mint-m.webp">
+      <img class="booking__basil" src="assets/img/mint.webp" alt="" width="620" height="407" loading="lazy">
+    </picture>
 
     <div class="booking__in">
       <div class="booking__text">
@@ -400,11 +436,11 @@
   </div>
 </dialog>
 
-<script src="js/config.js"></script>
-<script src="js/vendor/gsap.min.js"></script>
-<script src="js/vendor/ScrollTrigger.min.js"></script>
-<script src="js/vendor/lenis.min.js"></script>
-<script src="js/film.js"></script>
-<script src="js/main.js"></script>
+<script src="js/config.js" fetchpriority="high"></script>
+<script src="js/vendor/gsap.min.js" fetchpriority="high"></script>
+<script src="js/vendor/ScrollTrigger.min.js" fetchpriority="high"></script>
+<script src="js/vendor/lenis.min.js" fetchpriority="high"></script>
+<script src="js/film.js" fetchpriority="high"></script>
+<script src="js/main.js" fetchpriority="high"></script>
 </body>
 </html>

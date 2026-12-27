@@ -11,12 +11,12 @@
   var BITMAP = 'createImageBitmap' in window;
   var clamp = function (v, a, b) { return v < a ? a : v > b ? b : v; };
 
-  function image(url) {
+  function image(url, left) {               // left: xato bo‘lsa, yana necha marta so‘raladi
     return new Promise(function (ok, no) {
       var im = new Image();
       im.decoding = 'async';
       im.onload = function () { ok(im); };
-      im.onerror = no;
+      im.onerror = function (e) { if (left > 0) setTimeout(function () { image(url, left - 1).then(ok, no); }, 1200); else no(e); };
       im.src = url;
     });
   }
@@ -34,7 +34,7 @@
     this.miss = {};                       // yuklanmay qolganlar: necha marta urinildi
     this.open = new Map();                // ochilgan (chizishga tayyor) kadrlar
     this.opening = new Set();
-    this.active = 0; this.cursor = 0; this.dir = 1; this.loaded = 0; this.on = false;
+    this.active = 0; this.cursor = 0; this.dir = 1; this.loaded = 0; this.on = false; this.held = false;
     this.path = o.path || function (t) { return t; };   // vaqt → kadr raqami
     this.end = o.end || this.last;
     this.coarse = [0, this.snap(this.last)];
@@ -47,6 +47,9 @@
   };
 
   Frames.prototype.start = function () { if (!this.on) { this.on = true; this.pump(); } };
+
+  /* Mehmon boshqa bo‘limga o‘tganda internet o‘sha bo‘limga beriladi, qaytib kelsa yuklash davom etadi */
+  Frames.prototype.hold = function (v) { if (this.held !== v) { this.held = v; if (!v && this.on) this.pump(); } };
 
   Frames.prototype.next = function () {
     var i, best = -1, bd = Infinity, d;
@@ -62,7 +65,7 @@
 
   Frames.prototype.pump = function () {
     var self = this;
-    while (this.active < this.parallel) {
+    while (!this.held && this.active < this.parallel) {
       var i = this.next();
       if (i < 0) return;
       this.active++; this.state[i] = 1;

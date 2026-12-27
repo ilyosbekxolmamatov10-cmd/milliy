@@ -5,8 +5,11 @@
    9. Aloqa    10. Oynalar   11. Ekranlar  12. Harakatsiz ko‘rinish
    ========================================================== */
 
-@font-face { font-family: "Newsreader"; src: url("../assets/fonts/newsreader.woff2") format("woff2"); font-weight: 400 600; font-style: normal; font-display: swap; }
-@font-face { font-family: "Newsreader"; src: url("../assets/fonts/newsreader-italic.woff2") format("woff2"); font-weight: 400 500; font-style: italic; font-display: swap; }
+/* O‘zbek lotin yozuvi yengil faylda. To‘liq fayl faqat sahifada boshqa harf (masalan é, ş) uchrasa yuklanadi */
+@font-face { font-family: "Newsreader"; src: url("../assets/fonts/newsreader.woff2") format("woff2"); font-weight: 400 600; font-style: normal; font-display: swap; unicode-range: U+A1-A8, U+AA, U+AC-B6, U+B8-BA, U+BC-D6, U+D8-17F, U+20AC, U+2122; }
+@font-face { font-family: "Newsreader"; src: url("../assets/fonts/newsreader-lotin.woff2") format("woff2"); font-weight: 400 600; font-style: normal; font-display: swap; unicode-range: U+20-7E, U+A0, U+A9, U+AB, U+B7, U+BB, U+D7, U+2BB-2BC, U+2011-2026, U+2212; }
+@font-face { font-family: "Newsreader"; src: url("../assets/fonts/newsreader-italic.woff2") format("woff2"); font-weight: 400 500; font-style: italic; font-display: swap; unicode-range: U+A1-A8, U+AA, U+AC-B6, U+B8-BA, U+BC-D6, U+D8-17F, U+20AC, U+2122; }
+@font-face { font-family: "Newsreader"; src: url("../assets/fonts/newsreader-italic-lotin.woff2") format("woff2"); font-weight: 400 500; font-style: italic; font-display: swap; unicode-range: U+20-7E, U+A0, U+A9, U+AB, U+B7, U+BB, U+D7, U+2BB-2BC, U+2011-2026, U+2212; }
 @font-face { font-family: "Alegreya Sans"; src: url("../assets/fonts/alegreya-sans-400.woff2") format("woff2"); font-weight: 400; font-display: swap; }
 @font-face { font-family: "Alegreya Sans"; src: url("../assets/fonts/alegreya-sans-500.woff2") format("woff2"); font-weight: 500; font-display: swap; }
 @font-face { font-family: "Alegreya Sans"; src: url("../assets/fonts/alegreya-sans-700.woff2") format("woff2"); font-weight: 700; font-display: swap; }
@@ -51,7 +54,7 @@ body {
   margin: 0; background: var(--night); color: var(--ivory);
   font-family: var(--serif); font-size: clamp(1rem, .9rem + .3vw, 1.25rem); line-height: 1.45;
   -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale;
-  font-optical-sizing: auto; overflow-x: clip;
+  font-optical-sizing: auto; overflow-x: hidden; overflow-x: clip;
 }
 img, svg, video, canvas { display: block; max-width: none; }
 h1, h2, h3, p, ul, ol { margin: 0; padding: 0; }
@@ -64,6 +67,9 @@ address { font-style: normal; }
 [hidden] { display: none !important; }
 :focus-visible { outline: 2px solid var(--gold); outline-offset: 4px; border-radius: 6px; }
 .tale :focus-visible, .booking :focus-visible { outline-color: var(--wine-600); }
+/* Birinchi ekran pastidagi eslatma: skriptsiz oynada yoki qurilmada harakat kamaytirilganda */
+.notice { position: absolute; z-index: 40; left: 50%; top: calc(100svh - 24px); translate: -50% -100%; width: max-content; max-width: calc(100vw - 32px); padding: .8em 1.4em; border-radius: 24px; border: 1px solid rgba(239, 181, 117, .55); background: #2c0005; color: var(--ivory); font-family: var(--sans); font-weight: 500; font-size: 1rem; line-height: 1.35; text-align: center; box-shadow: 0 10px 30px rgba(0, 0, 0, .45); }
+.notice b { font-weight: 700; color: var(--gold-hi); text-decoration: underline; text-underline-offset: .2em; }
 .skip { position: fixed; left: 16px; top: -80px; z-index: 100; background: var(--gold); color: var(--ink); padding: 12px 20px; border-radius: 0 0 10px 10px; font-family: var(--sans); font-weight: 500; }
 .skip:focus { top: 0; }
 
@@ -170,6 +176,23 @@ address { font-style: normal; }
 .line--gold > span { color: var(--gold); background: linear-gradient(180deg, #fce9cd 12%, #f3bd80 52%, #e39b4d 88%); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; padding: .16em 0 .16em; margin: -.16em 0 -.16em; }
 .hero__lead { margin-top: 1.35em; font-size: clamp(1.15rem, 1rem + .62vw, 1.75rem); line-height: 1.3; color: #f6e6d8; }
 .hero .btns { margin-top: 1.9rem; }
+
+/* Kirish harakati: sahifa ochilishi bilan boshlanadi, skript yuklanishini kutmaydi */
+.motion .hero h1 .line > span { animation: qator 1.25s .1s cubic-bezier(.22, 1, .36, 1) backwards; transform-origin: 50% 100%; }
+.motion .hero h1 .line:nth-child(2) > span { animation-delay: .22s; }
+.motion .hero h1 .line:nth-child(3) > span { animation-delay: .34s; }
+.motion .hero__lead, .motion .hero .btns .btn { animation: chiqish .9s .62s cubic-bezier(.165, .84, .44, 1) backwards; }
+.motion .hero .btns .btn:nth-child(1) { animation-delay: .71s; }
+.motion .hero .btns .btn:nth-child(2) { animation-delay: .8s; }
+.motion .head:not([aria-hidden]) > * { animation: tushish .8s .3s cubic-bezier(.165, .84, .44, 1) backwards; }
+.motion .head:not([aria-hidden]) > :nth-child(2) { animation-delay: .36s; }
+.motion .head:not([aria-hidden]) > :nth-child(n + 3) { animation-delay: .42s; }
+.motion .prop { animation: yorish 1.6s .2s ease-out backwards; }
+.motion .prop--cloth { animation-delay: .35s; }
+@keyframes qator { from { transform: translateY(115%) rotateX(-50deg); } }
+@keyframes chiqish { from { opacity: 0; transform: translateY(26px); } }
+@keyframes tushish { from { opacity: 0; transform: translateY(-18px); } }
+@keyframes yorish { from { opacity: 0; } }
 
 .bits { position: absolute; inset: 0; pointer-events: none; }
 .bit { position: absolute; will-change: transform; animation: float 9s ease-in-out infinite alternate; }
@@ -491,4 +514,4 @@ html:not(.motion) .parts__list li { position: static; }
 html:not(.motion) .beats { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 16px; }
 html:not(.motion) .finale { grid-column: 1 / -1; padding-top: 30px; }
 @media (max-width: 760px) { html:not(.motion) .tale__pin { grid-template-columns: 1fr; padding: 40px var(--gut) 80px; } }
-@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition-duration: .01ms !important; } }
+@media (prefers-reduced-motion: reduce) { html:not(.motion) *, html:not(.motion) *::before, html:not(.motion) *::after { animation: none !important; transition-duration: .01ms !important; } }
