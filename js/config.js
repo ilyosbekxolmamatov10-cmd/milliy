@@ -3,15 +3,15 @@
   Shu yerda o‘zgartirsangiz, sahifaning hamma joyida yangilanadi.
 */
 window.MILLIY = {
-  telefon: '',   // haqiqiy raqam yozilsa, saytda o‘zi paydo bo‘ladi
-  manzil: 'Toshkent, Amir Temur 123',
+  telefon: '+998 99 339 16 02',
+  manzil: 'Toshkent, Chilonzor, 19-daha',
   ishVaqti: '09:00 – 23:00',
 
-  // Ijtimoiy tarmoqlardagi sahifalaringiz havolasi
+  // Ijtimoiy tarmoqlardagi sahifalaringiz havolasi. Bo‘sh bo‘lsa, tugmasi ko‘rinmaydi
   ijtimoiy: {
-    instagram: 'https://www.instagram.com/',
-    telegram: 'https://t.me/',
-    youtube: 'https://www.youtube.com/'
+    instagram: '',
+    telegram: '',
+    youtube: ''
   },
 
   // Band qilish: birinchi va oxirgi vaqt, oraliq (daqiqa)
