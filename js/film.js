@@ -11,12 +11,13 @@
   var BITMAP = 'createImageBitmap' in window;
   var clamp = function (v, a, b) { return v < a ? a : v > b ? b : v; };
 
-  function image(url, left) {               // left: xato bo‘lsa, yana necha marta so‘raladi
+  function image(url, left, first) {        // left: xato bo‘lsa, yana necha marta so‘raladi; first: navbatsiz yuklanadi
     return new Promise(function (ok, no) {
       var im = new Image();
       im.decoding = 'async';
+      if (first) im.fetchPriority = 'high';
       im.onload = function () { ok(im); };
-      im.onerror = function (e) { if (left > 0) setTimeout(function () { image(url, left - 1).then(ok, no); }, 1200); else no(e); };
+      im.onerror = function (e) { if (left > 0) setTimeout(function () { image(url, left - 1, first).then(ok, no); }, 1200); else no(e); };
       im.src = url;
     });
   }
@@ -67,12 +68,12 @@
   Frames.prototype.pump = function () {
     var self = this;
     while (!this.held && this.active < this.parallel) {
-      var i = this.next();
+      var rough = this.coarse.length > 0, i = this.next();
       if (this.onrough && !this.coarse.length) { var f = this.onrough; this.onrough = null; f(); }
       if (i < 0) return;
       this.active++; this.state[i] = 1;
-      (function (k) {
-        var job = HTTP ? fetch(self.url(k)).then(function (r) { if (!r.ok) throw new Error(r.status); return r.blob(); }) : image(self.url(k));
+      (function (k) {                      // oraliq kadrlar past navbatda: sekin internetda boshqa rasmlarni to‘sib qo‘ymaydi
+        var job = HTTP ? fetch(self.url(k), { priority: rough ? 'auto' : 'low' }).then(function (r) { if (!r.ok) throw new Error(r.status); return r.blob(); }) : image(self.url(k));
         job.then(function (s) { self.src[k] = s; self.state[k] = 2; self.loaded++; self.prime(); },
                  function () {             // internet uzilsa, yana ikki marta so‘raladi
                    self.state[k] = 3;

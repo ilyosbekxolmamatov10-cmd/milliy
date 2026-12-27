@@ -254,7 +254,6 @@
 
   var frames = new M.Frames({ count: 209, step: step, end: TOTAL, path: path, parallel: light ? 6 : 8, reach: light ? 8 : 12, url: function (i) { return 'assets/film/' + dir + '/' + pad(i) + '.webp'; }, onready: wake, onrough: function () { $$('.menu img, .place img').forEach(function (im) { im.fetchPriority = 'high'; im.loading = 'eager'; }); } });   // tez pastga tushgan mehmon bo‘sh menyu ko‘rmaydi
   var filmBox = $('.film'), canvas = $('.film__canvas'), film = null;
-  frames.start();                          // kadrlar boshqa rasmlarni kutmaydi
 
   /* Silliq kalit nuqtalar (monoton kubik): keskin tezlik o‘zgarishi yo‘q */
   function track(keys) {
@@ -465,7 +464,8 @@
   }
   function tick(time) { storyFrame(time); roomFrame(); drawHead(scrollY); }
 
-  Promise.all([M.image('assets/img/plate' + (light ? '-m' : '') + '.webp', 3), M.image('assets/img/dish' + (light ? '-m' : '') + '.webp', 3)]).then(function (im) {
+  Promise.all([M.image('assets/img/plate' + (light ? '-m' : '') + '.webp', 3, true), M.image('assets/img/dish' + (light ? '-m' : '') + '.webp', 3, true)]).then(function (im) {
+    frames.start();                        // avval lagan va taom, keyin kadrlar: sekin internetda ham palov birinchi ko‘rinadi
     film = new M.Film(canvas, frames, { plate: im[0], dish: im[1] });
     refresh();
     root.classList.add('film-on');
