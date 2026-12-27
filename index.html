@@ -1,0 +1,410 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>MILLIY — haqiqiy o‘zbek ta’mi | Toshkentdagi milliy taomlar restorani</title>
+  <meta name="description" content="MILLIY restorani: to‘y oshi, Farg‘ona va Samarqand oshi, tandir somsa, manti va sho‘rva. Toshkent, Amir Temur 123. Har kuni 09:00 – 23:00. Stol band qiling.">
+  <meta name="theme-color" content="#1a0002">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="uz_UZ">
+  <meta property="og:title" content="MILLIY — haqiqiy o‘zbek ta’mi">
+  <meta property="og:description" content="Har bir donasida tarix, har bir ta’mida mehr. Stol band qiling.">
+  <meta property="og:url" content="https://ilyosbekxolmamatov10-cmd.github.io/milliy/">
+  <meta property="og:image" content="https://ilyosbekxolmamatov10-cmd.github.io/milliy/assets/img/og.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="robots" content="noindex">
+  <link rel="icon" type="image/svg+xml" href="assets/img/favicon.svg">
+
+  <link rel="preload" as="font" type="font/woff2" href="assets/fonts/newsreader.woff2" crossorigin>
+  <link rel="preload" as="image" type="image/webp" href="assets/img/dish.webp" media="(min-width: 761px)" fetchpriority="high">
+  <link rel="preload" as="image" type="image/webp" href="assets/img/dish-m.webp" media="(max-width: 760px)" fetchpriority="high">
+  <link rel="stylesheet" href="css/style.css">
+  <script>
+    /* Harakatni kamaytirish so‘ralmagan bo‘lsa, 3D scroll rejimi yoqiladi */
+    (function (r) {
+      r.classList.add('js');
+      if (!matchMedia('(prefers-reduced-motion: reduce)').matches) r.classList.add('motion');
+      // Biror skript yuklanmay qolsa, sahifa oddiy ko‘rinishga qaytadi va hamma matn o‘qiladi
+      addEventListener('error', function (e) { if (e.target && e.target.tagName === 'SCRIPT') r.classList.remove('motion'); }, true);
+    })(document.documentElement);
+  </script>
+</head>
+<body>
+
+<!-- Belgilar to‘plami -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <defs>
+
+    <symbol id="i-logo" viewBox="0 0 72 48">
+      <g fill="none" stroke="currentColor" stroke-linejoin="round">
+        <path stroke-width="4" d="M4 46V36C4 21 17 11 36 2.6 55 11 68 21 68 36v10"/>
+        <path stroke-width="3.4" d="M14 46V37.4C14 26 23 18.400 36 12 49 18.400 58 26 58 37.400V46"/>
+        <path stroke-width="3" d="M23 46v-7.200C23 31 28.500 25.600 36 21.400 43.500 25.600 49 31 49 38.800V46"/>
+        <path stroke-width="2.600" d="M31 46v-5.600c0-4 2-7 5-9.400 3 2.400 5 5.400 5 9.400V46"/>
+      </g>
+      <path fill="currentColor" d="M0 45h27v3H0zM45 45h27v3H45zM29 45h14v3H29z"/>
+    </symbol>
+
+    <symbol id="i-cal" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.700" stroke-linecap="round" stroke-linejoin="round"><rect x="3.500" y="5" width="17" height="15.500" rx="2.200"/><path d="M3.500 9.500h17M8 2.800v4M16 2.800v4M8.200 14.300l2.400 2.300 4.800-4.600"/></g></symbol>
+    <symbol id="i-play" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.700" stroke-linejoin="round" d="M7 4.800v14.400L19 12z"/></symbol>
+    <symbol id="i-arrow" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.700" stroke-linecap="round" stroke-linejoin="round" d="M3.500 12h16.500M14 6l6 6-6 6"/></symbol>
+    <symbol id="i-chev" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M6 9.500l6 6 6-6"/></symbol>
+    <symbol id="i-user" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.700" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="7.600" r="3.900"/><path d="M4.500 20.500c0-4 3.200-6.500 7.500-6.500s7.500 2.500 7.500 6.500z"/></g></symbol>
+    <symbol id="i-guests" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.700" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8.400" r="3.300"/><path d="M2.800 19.500c0-3.500 2.700-5.700 6.200-5.700s6.200 2.200 6.200 5.700M15.600 5.400a3.200 3.200 0 0 1 0 6M17.600 14.200c2.200.700 3.600 2.500 3.600 5.300"/></g></symbol>
+    <symbol id="i-call" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.700" stroke-linecap="round" stroke-linejoin="round"><path d="M6.300 3.500 9 4l1.300 4-2 1.800c1.200 2.500 3.300 4.600 5.900 5.900l1.800-2 4 1.300.5 2.700c.2 1.300-.9 2.600-2.200 2.600C10.800 20.300 3.700 13.200 3.700 5.700c0-1.300 1.300-2.400 2.600-2.200z"/><path d="M14.500 3.600a6 6 0 0 1 5.900 5.900M14.500 7a2.700 2.700 0 0 1 2.500 2.500"/></g></symbol>
+    <symbol id="i-clock" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.700" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.800"/><path d="M12 7v5.400h4"/></g></symbol>
+    <symbol id="i-pin" viewBox="0 0 24 24"><path fill="currentColor" fill-rule="evenodd" d="M12 2a7.300 7.300 0 0 0-7.300 7.300C4.700 14.600 12 22 12 22s7.300-7.400 7.300-12.700A7.300 7.300 0 0 0 12 2zm0 4.600a2.800 2.800 0 1 1 0 5.600 2.800 2.800 0 0 1 0-5.600z"/></symbol>
+    <symbol id="i-tel" viewBox="0 0 24 24"><path fill="currentColor" d="M6.600 2.800 9.300 3.400l1.400 4.700-2.200 2.100c1.200 2.300 3 4.100 5.300 5.300l2.100-2.200 4.700 1.400.6 2.700c.3 1.500-.8 3-2.300 3C10.400 20.400 3.600 13.600 3.600 5.100c0-1.500 1.500-2.600 3-2.300z"/></symbol>
+    <symbol id="i-ig" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.200"/></g><circle cx="17.200" cy="6.900" r="1.400" fill="currentColor"/></symbol>
+    <symbol id="i-tg" viewBox="0 0 24 24"><path fill="currentColor" d="M21.700 3.300 2.600 10.700c-.9.400-.9 1.600.1 1.900l4.800 1.500 1.900 5.800c.3.800 1.300 1 1.900.4l2.700-2.600 4.900 3.600c.6.500 1.500.1 1.700-.6l3-15.900c.2-1-.8-1.900-1.900-1.500zM9.800 14.500l-.4 3.300-1.400-4.500 9.600-6.100z"/></symbol>
+    <symbol id="i-yt" viewBox="0 0 24 24"><path fill="currentColor" fill-rule="evenodd" d="M5.500 4.600h13A3.500 3.500 0 0 1 22 8.100v7.800a3.500 3.500 0 0 1-3.500 3.500h-13A3.500 3.500 0 0 1 2 15.900V8.100a3.500 3.500 0 0 1 3.500-3.500zM10 8.400v7.200l6.200-3.600z"/></symbol>
+    <symbol id="i-x" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.700" stroke-linecap="round" d="M5 5l14 14M19 5 5 19"/></symbol>
+    <symbol id="i-orn" viewBox="82 0 36 20">
+      <g fill="none" stroke="currentColor" stroke-width="1.200">
+        <path d="M100 2.500c3.200 2.300 3.200 5.200 0 7.500-3.200-2.300-3.200-5.200 0-7.500zM100 17.500c3.200-2.300 3.200-5.200 0-7.500-3.200 2.300-3.200 5.200 0 7.500zM90.500 10c2.900-3.200 6.600-3.200 9.500 0-2.900 3.200-6.600 3.200-9.500 0zM109.500 10c-2.900-3.200-6.600-3.200-9.500 0 2.900 3.200 6.600 3.200 9.500 0z"/>
+      </g>
+      <path fill="currentColor" d="M86 8.300 87.700 10 86 11.700 84.300 10zM114 8.300l1.700 1.700-1.700 1.700-1.700-1.700z"/>
+    </symbol>
+  </defs>
+</svg>
+
+<a class="skip" href="#asosiy">Asosiy qismga o‘tish</a>
+
+<!-- Sarlavha: och va to‘q fonlar uchun nusxasini js/main.js yaratadi -->
+<header class="head" data-tone="light">
+  <a class="logo" href="#bosh-sahifa" aria-label="MILLIY, bosh sahifa">
+    <svg class="logo__mark" aria-hidden="true"><use href="#i-logo"/></svg>
+    <span class="logo__word">MILLIY</span>
+  </a>
+  <nav class="head__nav" aria-label="Asosiy menyu">
+    <a href="#bosh-sahifa" data-nav="bosh-sahifa">Bosh sahifa</a>
+    <a href="#menyu" data-nav="menyu">Menyu</a>
+    <a href="#biz-haqimizda" data-nav="biz-haqimizda">Biz haqimizda</a>
+    <a href="#restoran" data-nav="restoran">Restoran</a>
+    <a href="#aloqa" data-nav="aloqa">Aloqa</a>
+  </nav>
+  <a class="btn btn--gold head__cta" href="#band-qilish"><svg aria-hidden="true"><use href="#i-cal"/></svg>Stol band qilish</a>
+  <button class="head__burger" type="button" aria-haspopup="dialog" aria-label="Menyuni ochish"><span></span><span></span></button>
+</header>
+
+<main id="asosiy">
+
+  <!-- 1–2. Kirish va hikoya: osh aylanib, sochilib, qayta yig‘iladi -->
+  <div class="story" id="story">
+
+    <div class="film" role="img" aria-label="Sahifa pastga surilganda laganda turgan palovning masalliqlari havoga ko‘tariladi, aylanadi va qayta yig‘iladi">
+      <canvas class="film__canvas"></canvas>
+    </div>
+    <div class="steam" aria-hidden="true">
+      <video class="steam__v" src="assets/video/bug.mp4" muted loop playsinline preload="auto" tabindex="-1"></video>
+      <video class="steam__v steam__v--2" src="assets/video/bug.mp4" muted loop playsinline preload="auto" tabindex="-1"></video>
+    </div>
+
+    <section class="hero" id="bosh-sahifa" aria-labelledby="hero-title">
+      <div class="hero__bg" aria-hidden="true">
+        <picture>
+          <source media="(max-width: 760px)" srcset="assets/img/backdrop-m.webp">
+          <img class="hero__photo" src="assets/img/backdrop.webp" alt="" width="1920" height="1080">
+        </picture>
+        <span class="hero__glow"></span>
+        <img class="hero__ornament" src="assets/img/ornament.webp" alt="" width="900" height="900">
+      </div>
+      <div class="hero__props" aria-hidden="true">
+        <img class="prop prop--teapot" data-depth=".10" src="assets/img/teapot.webp" alt="" width="820" height="599">
+        <img class="prop prop--cloth" data-depth=".05" src="assets/img/cloth.webp" alt="" width="1100" height="617">
+      </div>
+      <div class="bits" aria-hidden="true"></div>
+      <picture class="hero__dish">
+        <source media="(max-width: 760px)" srcset="assets/img/dish-m.webp">
+        <img src="assets/img/dish.webp" alt="Ko‘k naqshli laganda sarimsoq, mol go‘shti, sabzi va no‘xatli palov" width="1600" height="1600" fetchpriority="high">
+      </picture>
+
+      <div class="hero__copy">
+        <h1 id="hero-title">
+          <span class="line"><span>Haqiqiy</span></span>
+          <span class="line"><span>O‘zbek</span></span>
+          <span class="line line--gold"><span>Ta’mi.</span></span>
+        </h1>
+        <p class="hero__lead">Har bir donasida tarix,<br>har bir ta’mida mehr.</p>
+        <div class="btns">
+          <a class="btn btn--gold" href="#menyu"><svg aria-hidden="true"><use href="#i-play"/></svg>Menyuni ko‘rish</a>
+          <a class="btn btn--line" href="#band-qilish"><svg aria-hidden="true"><use href="#i-cal"/></svg>Stol band qilish</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="tale" id="biz-haqimizda" aria-labelledby="tale-title">
+      <div class="tale__bg" aria-hidden="true"></div>
+      <div class="words" aria-hidden="true"><span>Go‘sht</span><span>Sabzi</span><span>Sarimsoq</span></div>
+
+      <div class="tale__pin">
+        <div class="heritage">
+          <h2 id="tale-title">Bu shunchaki<br>taom emas. <span class="heritage__gold">Bu — bizning merosimiz.</span></h2>
+          <p>O‘zbek oshxonasi — bu qadimiy an’analar, mehmondo‘stlik va o‘ziga xos ta’m san’atidir.</p>
+          <svg class="orn" aria-hidden="true"><use href="#i-orn"/></svg>
+        </div>
+
+        <picture class="tale__still">
+          <source media="(max-width: 760px)" srcset="assets/img/exploded-m.webp">
+          <img src="assets/img/exploded.webp" alt="Havoda sochilgan palov masalliqlari: sarimsoq, sabzi, mol go‘shti, qalampir, no‘xat va ko‘katlar" width="1600" height="1600" loading="lazy">
+        </picture>
+
+        <div class="parts">
+          <h3>Yetti masalliq, <br>bitta ta’m</h3>
+          <svg class="parts__lines" aria-hidden="true"></svg>
+          <ol class="parts__list">
+            <li data-x=".606" data-y=".112" data-side="top">Sarimsoq</li>
+            <li data-x=".150" data-y=".178" data-side="left">Sabzi</li>
+            <li data-x=".226" data-y=".476" data-side="left">No‘xat</li>
+            <li data-x=".205" data-y=".706" data-side="left">Guruch</li>
+            <li data-x=".876" data-y=".190" data-side="right">Ko‘katlar</li>
+            <li data-x=".698" data-y=".366" data-side="right">Qalampir</li>
+            <li data-x=".858" data-y=".492" data-side="right">Mol go‘shti</li>
+          </ol>
+        </div>
+
+        <ul class="beats">
+          <li><strong>Mol go‘shti</strong><span>Sekin olovda yumshaydi.</span></li>
+          <li><strong>Sabzi</strong><span>Oshga rang va shirinlik beradi.</span></li>
+          <li><strong>Sarimsoq</strong><span>Butun holicha guruch ichida dimlanadi.</span></li>
+        </ul>
+
+        <div class="finale">
+          <h2><span class="line"><span>Dasturxon tayyor</span></span></h2>
+          <p>Stolingiz sizni kutmoqda.</p>
+          <a class="btn btn--wine" href="#band-qilish"><svg aria-hidden="true"><use href="#i-cal"/></svg>Stol band qilish</a>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- 3. Menyu -->
+  <section class="menu" id="menyu" aria-labelledby="menu-title">
+    <div class="menu__in">
+      <div class="menu__intro">
+        <p class="eyebrow">Milliy taomlar</p>
+        <h2 id="menu-title">Bizning Menyu</h2>
+        <p>O‘zbek oshxonasining eng sevimli taomlari siz uchun.</p>
+        <button class="btn btn--gold" type="button" data-book="0">Barchasini ko‘rish<svg aria-hidden="true"><use href="#i-arrow"/></svg></button>
+      </div>
+      <ul class="menu__row">
+        <li class="dish">
+          <article class="dish__card">
+            <div class="dish__pic"><img src="assets/img/menu-toy.webp" alt="" width="720" height="575" loading="lazy"></div>
+            <h3>To‘y oshi</h3>
+            <p class="dish__sub">An’anaviy palov</p>
+            <p class="dish__price">120 000 so‘m</p>
+            <p class="dish__about" hidden>Katta qozonda, to‘y dasturxonidagidek damlangan palov.</p>
+            <button class="dish__hit" type="button" data-book="0" aria-label="To‘y oshi: batafsil"></button>
+          </article>
+        </li>
+        <li class="dish">
+          <article class="dish__card">
+            <div class="dish__pic"><img src="assets/img/menu-fargona.webp" alt="" width="720" height="575" loading="lazy"></div>
+            <h3>Farg‘ona oshi</h3>
+            <p class="dish__sub">Mazali va o‘ziga xos</p>
+            <p class="dish__price">110 000 so‘m</p>
+            <p class="dish__about" hidden>Guruch, sabzi va go‘sht birga damlanadi, ta’mi to‘q va xushbo‘y.</p>
+            <button class="dish__hit" type="button" data-book="1" aria-label="Farg‘ona oshi: batafsil"></button>
+          </article>
+        </li>
+        <li class="dish">
+          <article class="dish__card">
+            <div class="dish__pic"><img src="assets/img/menu-samarqand.webp" alt="" width="720" height="575" loading="lazy"></div>
+            <h3>Samarqand oshi</h3>
+            <p class="dish__sub">Shahzoda ta’mi</p>
+            <p class="dish__price">130 000 so‘m</p>
+            <p class="dish__about" hidden>Qatlam-qatlam suziladi: guruch ustida sabzi, eng tepada go‘sht.</p>
+            <button class="dish__hit" type="button" data-book="2" aria-label="Samarqand oshi: batafsil"></button>
+          </article>
+        </li>
+        <li class="dish">
+          <article class="dish__card">
+            <div class="dish__pic"><img src="assets/img/menu-somsa.webp" alt="" width="720" height="575" loading="lazy"></div>
+            <h3>Tandir somsa</h3>
+            <p class="dish__sub">Tandirda yopilgan</p>
+            <p class="dish__price">35 000 so‘m</p>
+            <p class="dish__about" hidden>Qatlama xamir ichida qiyma go‘sht va piyoz.</p>
+            <button class="dish__hit" type="button" data-book="3" aria-label="Tandir somsa: batafsil"></button>
+          </article>
+        </li>
+        <li class="dish">
+          <article class="dish__card">
+            <div class="dish__pic"><img src="assets/img/menu-manti.webp" alt="" width="720" height="575" loading="lazy"></div>
+            <h3>Manti</h3>
+            <p class="dish__sub">Nozik ta’m</p>
+            <p class="dish__price">45 000 so‘m</p>
+            <p class="dish__about" hidden>Yupqa xamirga o‘ralgan go‘sht va piyoz, bug‘da pishadi.</p>
+            <button class="dish__hit" type="button" data-book="4" aria-label="Manti: batafsil"></button>
+          </article>
+        </li>
+        <li class="dish">
+          <article class="dish__card">
+            <div class="dish__pic"><img src="assets/img/menu-shorva.webp" alt="" width="720" height="575" loading="lazy"></div>
+            <h3>Sho‘rva</h3>
+            <p class="dish__sub">Issiq va mazali</p>
+            <p class="dish__price">40 000 so‘m</p>
+            <p class="dish__about" hidden>Go‘sht, sabzi va kartoshkali issiq sho‘rva.</p>
+            <button class="dish__hit" type="button" data-book="5" aria-label="Sho‘rva: batafsil"></button>
+          </article>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- 4. Restoran -->
+  <section class="place" id="restoran" aria-labelledby="place-title">
+    <div class="place__pin">
+      <div class="place__view">
+        <img class="place__still" src="assets/interyer/d/000.webp" alt="Restoran zali: o‘ymakor yog‘och panjaralar, qizil va krem rang o‘rindiqlar, to‘rda yoritilgan MILLIY yozuvi" width="1280" height="1000" loading="lazy">
+        <canvas class="place__canvas" aria-hidden="true"></canvas>
+      </div>
+      <div class="place__lantern" aria-hidden="true">
+        <video src="assets/video/fonar.mp4" poster="assets/img/lantern.webp" muted loop playsinline preload="none" tabindex="-1"></video>
+      </div>
+      <div class="place__copy">
+        <h2 id="place-title">Restoran muhitini<br>his qiling</h2>
+        <p>Zamonaviy interyer va milliy bezaklar uyg‘unligida, siz uchun eng yaxshi atmosfera.</p>
+        <a class="btn btn--line" href="#biz-haqimizda">Biz haqimizda<svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5. Stol band qilish -->
+  <section class="booking" id="band-qilish" aria-labelledby="book-title">
+    <img class="booking__mint" src="assets/img/mint.webp" alt="" width="620" height="407" loading="lazy">
+    <img class="booking__arch" src="assets/img/arch.webp" alt="" width="700" height="1246" loading="lazy">
+    <img class="booking__basil" src="assets/img/mint.webp" alt="" width="620" height="407" loading="lazy">
+
+    <div class="booking__in">
+      <div class="booking__text">
+        <p class="eyebrow">Stol band qilish</p>
+        <h2 id="book-title">Biz sizni kutib olamiz</h2>
+        <p>O‘zingiz va yaqinlaringiz uchun stol bron qiling.</p>
+        <svg class="orn" aria-hidden="true"><use href="#i-orn"/></svg>
+      </div>
+
+      <form class="form" novalidate>
+        <div class="field field--name">
+          <svg aria-hidden="true"><use href="#i-user"/></svg>
+          <input id="f-ism" name="ism" type="text" autocomplete="name" placeholder=" " required aria-describedby="e-ism">
+          <label for="f-ism">Ism va familiya</label>
+          <p class="field__err" id="e-ism"></p>
+        </div>
+        <div class="field field--phone">
+          <svg aria-hidden="true"><use href="#i-call"/></svg>
+          <input id="f-tel" name="telefon" type="tel" inputmode="tel" autocomplete="tel" placeholder=" " required aria-describedby="e-tel">
+          <label for="f-tel">Telefon raqami</label>
+          <p class="field__err" id="e-tel"></p>
+        </div>
+        <div class="field field--guests">
+          <svg aria-hidden="true"><use href="#i-guests"/></svg>
+          <select id="f-mehmon" name="mehmonlar" required aria-describedby="e-mehmon"><option value="" hidden></option></select>
+          <label for="f-mehmon">Mehmonlar soni</label>
+          <svg class="field__chev" aria-hidden="true"><use href="#i-chev"/></svg>
+          <p class="field__err" id="e-mehmon"></p>
+        </div>
+        <div class="field field--date">
+          <svg aria-hidden="true"><use href="#i-cal"/></svg>
+          <input id="f-sana" name="sana" type="date" required aria-describedby="e-sana">
+          <label for="f-sana">Sana</label>
+          <p class="field__err" id="e-sana"></p>
+        </div>
+        <div class="field field--time">
+          <svg aria-hidden="true"><use href="#i-clock"/></svg>
+          <select id="f-vaqt" name="vaqt" required aria-describedby="e-vaqt"><option value="" hidden></option></select>
+          <label for="f-vaqt">Vaqt</label>
+          <svg class="field__chev" aria-hidden="true"><use href="#i-chev"/></svg>
+          <p class="field__err" id="e-vaqt"></p>
+        </div>
+        <button class="btn btn--wine form__send" type="submit">Stolni band qilish<svg aria-hidden="true"><use href="#i-arrow"/></svg></button>
+      </form>
+
+      <div class="done" tabindex="-1" hidden>
+        <h3 class="done__title"></h3>
+        <p class="done__sum"></p>
+        <p class="done__note"></p>
+        <div class="btns">
+          <button class="btn btn--ink" type="button" data-edit>O‘zgartirish</button>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<!-- 6. Aloqa -->
+<footer class="foot" id="aloqa">
+  <div class="foot__in">
+    <a class="logo" href="#bosh-sahifa" aria-label="MILLIY, bosh sahifa">
+      <svg class="logo__mark" aria-hidden="true"><use href="#i-logo"/></svg>
+      <span class="logo__word">MILLIY</span>
+    </a>
+    <nav class="foot__nav" aria-label="Pastki menyu">
+      <a href="#bosh-sahifa">Bosh sahifa</a>
+      <a href="#menyu">Menyu</a>
+      <a href="#biz-haqimizda">Biz haqimizda</a>
+      <a href="#restoran">Restoran</a>
+      <a href="#aloqa">Aloqa</a>
+    </nav>
+    <address class="foot__info">
+      <a data-map href="https://www.google.com/maps/search/?api=1&amp;query=Toshkent%2C%20Amir%20Temur%20123" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-pin"/></svg><span data-address>Toshkent, Amir Temur 123</span></a>
+      <span><svg aria-hidden="true"><use href="#i-clock"/></svg><span data-hours>09:00 – 23:00</span></span>
+    </address>
+    <div class="foot__soc">
+      <a data-soc="instagram" href="https://www.instagram.com/" target="_blank" rel="noopener" aria-label="Instagram"><svg aria-hidden="true"><use href="#i-ig"/></svg></a>
+      <a data-soc="telegram" href="https://t.me/" target="_blank" rel="noopener" aria-label="Telegram"><svg aria-hidden="true"><use href="#i-tg"/></svg></a>
+      <a data-soc="youtube" href="https://www.youtube.com/" target="_blank" rel="noopener" aria-label="YouTube"><svg aria-hidden="true"><use href="#i-yt"/></svg></a>
+    </div>
+    <a class="foot__map" data-map href="https://www.google.com/maps/search/?api=1&amp;query=Toshkent%2C%20Amir%20Temur%20123" target="_blank" rel="noopener" aria-label="Manzilni xaritada ochish">
+      <svg viewBox="0 0 200 92" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+        <rect width="200" height="92" fill="#e9dccb"/>
+        <g fill="#d9cbb9"><path d="M8 6 42-2l9 25-35 11zM60-6h36l4 24-34 7zM112-4h40l-3 25-35 1zM168-6h40v30l-38-3zM-6 44l28-8 11 27-34 12zM46 34l28-7 9 26-29 9zM92 30l30-2 2 26-26 5zM136 29l28 2-2 25-27-1zM174 34l34 3v25l-34-3zM10 82l28-10 8 26H12zM58 70l30-9 8 38H64zM106 66l27-3 1 34h-26zM146 64l26 2-2 34h-25zM182 68l26 2v30h-28z"/></g>
+        <path fill="#c8d6b4" d="M46 34l28-7 9 26-29 9z"/><path fill="#a9cdd6" d="M-4 73c26-4 40-22 66-20s38 22 70 18 44-20 74-16v6c-30-4-44 13-74 17S86 62 62 59 24 74-4 80z"/>
+        <g fill="none" stroke="#fffaf2" stroke-linecap="round"><path stroke-width="4.500" d="M-6 38 206 22M84-6l24 104M160-6l-7 104"/><path stroke-width="2.500" d="M34-6l22 104M-6 70l212-10M196-4l-10 100"/></g>
+        <path fill="#5c0a12" fill-opacity=".22" d="M94 60c0-2 4-3 8-3s8 1 8 3-4 3-8 3-8-1-8-3z"/>
+        <path fill="#d63a22" d="M102 24a11 11 0 0 0-11 11c0 8.600 11 24 11 24s11-15.400 11-24a11 11 0 0 0-11-11z"/><circle cx="102" cy="35" r="4.200" fill="#fff6ea"/>
+      </svg>
+    </a>
+  </div>
+  <p class="foot__copy">© 2026 MILLIY. Barcha huquqlar himoyalangan.</p>
+</footer>
+
+<!-- Telefon uchun menyu -->
+<dialog class="drawer" aria-label="Menyu">
+  <div class="drawer__in">
+    <button class="icon-btn drawer__x" type="button" data-close aria-label="Yopish"><svg aria-hidden="true"><use href="#i-x"/></svg></button>
+    <nav aria-label="Mobil menyu">
+      <a href="#bosh-sahifa">Bosh sahifa</a>
+      <a href="#menyu">Menyu</a>
+      <a href="#biz-haqimizda">Biz haqimizda</a>
+      <a href="#restoran">Restoran</a>
+      <a href="#aloqa">Aloqa</a>
+    </nav>
+    <a class="btn btn--gold" href="#band-qilish"><svg aria-hidden="true"><use href="#i-cal"/></svg>Stol band qilish</a>
+    <p><span data-address>Toshkent, Amir Temur 123</span></p>
+  </div>
+</dialog>
+
+<!-- To‘liq menyu -->
+<dialog class="book" aria-labelledby="book-menu-title">
+  <div class="book__in" data-lenis-prevent>
+    <header class="book__head">
+      <h2 id="book-menu-title">Bizning Menyu</h2>
+      <button class="icon-btn" type="button" data-close aria-label="Yopish"><svg aria-hidden="true"><use href="#i-x"/></svg></button>
+    </header>
+    <ul class="book__list"></ul>
+    <footer class="book__foot"><a class="btn btn--gold" href="#band-qilish"><svg aria-hidden="true"><use href="#i-cal"/></svg>Stol band qilish</a></footer>
+  </div>
+</dialog>
+
+<script src="js/config.js"></script>
+<script src="js/vendor/gsap.min.js"></script>
+<script src="js/vendor/ScrollTrigger.min.js"></script>
+<script src="js/vendor/lenis.min.js"></script>
+<script src="js/film.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>
